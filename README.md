@@ -2,6 +2,15 @@
 
 PnewsDrip is an R Shiny dashboard that helps analysts assess emerging market risks by exploring how policy and economic headlines coincide with market movements. The broader project uses natural language processing (NLP) to analyze headlines. This portfolio demo uses synthetic data to illustrate the workflow across 12 risk dimensions and 19 market indicators, with interactive charts, filterable alerts, and CSV exports.
 [Read the portfolio report and skills breakdown](PnewsDrip_portfolio_report.qmd)
+## Dashboard screenshots
+
+### Overview
+
+![PnewsDrip overview showing headline volume, market coverage, and alerts](screenshots/overview.png)
+
+### News–Market Explorer
+
+![PnewsDrip headline search results and an interactive market chart](screenshots/news-market-explorer.png)
 
 ## Run locally
 
