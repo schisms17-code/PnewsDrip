@@ -4,7 +4,7 @@ PnewsDrip is an R Shiny dashboard that helps analysts assess emerging market ris
 [Read the portfolio report and skills breakdown](PnewsDrip_portfolio_report.qmd)
 ![PnewsDrip dashboard overview](SCREENshots/PnewsDrip%20Overview.png)
 
-![PnewsDrip News–Market Explorer](SCREENshots/PnewsDrip%20NewsMarket%20Explorer.png)
+![PnewsDrip News Market Explorer](SCREENshots/PnewsDrip%20NewsMarket%20Explorer.png)
 
 ## Run locally
 
