@@ -1,0 +1,55 @@
+---
+title: "PnewsDrip"
+subtitle: "Using headline intelligence to assess emerging market risks"
+author: "Michael Serna"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    embed-resources: true
+    theme: flatly
+---
+
+## Project overview
+
+PnewsDrip is an R Shiny dashboard that helps analysts investigate when shifts in policy and economic news coincide with unusual market moves. It brings headline activity, market indicators, and exposure filters into one interface so an analyst can decide which signals warrant a closer look.
+
+The [public portfolio demo](https://github.com/schisms17-code/PnewsDrip) presents 19 simulated market indicators and 12 risk dimensions. It includes interactive charts, a searchable headline feed, and filtered CSV exports. The broader project uses natural language processing (NLP) to analyze headlines. The public demo uses preassigned risk labels on synthetic headlines to illustrate the downstream analysis.
+
+## How the analysis works
+
+1. Group headlines by risk dimension and observation day. Calculate the number of matching headlines per 100 observed headlines so days with different news volumes can be compared.
+2. Calculate price changes, rolling volatility, and standardized changes. The z-score compares the current market change with the prior 20 trading observations.
+3. Join headline activity and market movements on the same observed date. Leave unmatched market values missing.
+4. Flag combinations where headline intensity increases and the absolute market z-score reaches 2. Use exposure filters and the supporting headline and market views to investigate those combinations.
+
+The alert is a descriptive screening signal. Analysts can use it to prioritize a review of the underlying news and price movement. The demo supports neither causal attribution nor forecasts.
+
+## Skills demonstrated
+
+| Skill | Evidence from PnewsDrip |
+|---|---|
+| R programming and data wrangling | Built deterministic data generators, reusable modules, date joins, and grouped summaries. |
+| Natural language processing and text analytics | Used headline classification and risk categories in the broader project. The demo visualizes the resulting type of risk signal using synthetic, preassigned labels. |
+| Time-series feature engineering | Calculated percentage changes, rolling volatility, and standardized market changes against a prior-observation baseline. |
+| Risk monitoring | Combined rising headline intensity and unusual market movement into a screening rule. Added filters for risk dimension, sector, and illustrative exposure. |
+| Interactive visualization | Built six Shiny views with Plotly charts, date and indicator filters, headline search, and downloadable CSVs. |
+| Data validation and point-in-time testing | Used isolated synthetic fixtures in the broader project to test duplicate handling, revisions, late arrivals, and when data becomes visible. |
+| Reproducibility and technical documentation | Packaged the public demo with generated inputs, modular code, setup instructions, and a documented alert rule. Verified the public repository layout and tested the dashboard in RStudio. |
+| Version control and portfolio delivery | Published the synthetic demo to GitHub and updated the README to explain its purpose, scope, and setup. |
+
+## What was verified
+
+| Check | Result |
+|---|---|
+| Navigation | All six tabs opened in the synthetic portfolio demo. |
+| Headline search | Searching for `refinery` returned a filtered headline view. |
+| CSV exports | The filtered-headlines CSV opened, and the filtered-alerts CSV matched the Alert Center table. |
+| Public repository | The README, app entry point, modules, and branding assets were verified at the repository root. |
+
+The broader project's session-aware alignment also passed separate offline tests with synthetic calendars and release times. Those tests covered different session cutoffs and delayed market values. The public dashboard uses same-date alignment, and historical intraday availability remains unverified.
+
+## Run the demo
+
+Download or clone the [GitHub repository](https://github.com/schisms17-code/PnewsDrip). Install `shiny`, `plotly`, and `dplyr`, then open `app.R` in RStudio and select **Run App**.
