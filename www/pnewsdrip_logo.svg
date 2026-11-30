@@ -1,0 +1,212 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 160 200"
+     role="img"
+     aria-label="PnewsDrip cyberpunk water drop">
+
+  <defs>
+
+    <linearGradient id="dropGradient"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+
+      <stop offset="0%" stop-color="#00EAFF"/>
+
+      <stop offset="100%" stop-color="#2563EB"/>
+
+    </linearGradient>
+
+    <radialGradient id="dropInterior">
+
+      <stop offset="0%" stop-color="#102F46"/>
+
+      <stop offset="100%" stop-color="#080F1C"/>
+
+    </radialGradient>
+
+    <filter id="glow"
+            x="-50%" y="-50%"
+            width="200%" height="200%">
+
+      <feGaussianBlur stdDeviation="3"
+                      result="blur"/>
+
+      <feMerge>
+
+        <feMergeNode in="blur"/>
+
+        <feMergeNode in="SourceGraphic"/>
+
+      </feMerge>
+
+    </filter>
+
+    <clipPath id="dropClip">
+
+      <path d="M80 8
+               C62 43 20 88 20 132
+               A60 60 0 0 0 140 132
+               C140 88 98 43 80 8Z"/>
+
+    </clipPath>
+
+  </defs>
+
+  <style>
+
+    .radar-sweep {
+      transform-origin: 80px 132px;
+      animation: radarSpin 5s linear infinite;
+    }
+
+    .circuit-node {
+      animation: nodePulse 2s ease-in-out infinite;
+    }
+
+    .signal-line {
+      animation: signalPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 1; }
+    }
+
+    @keyframes signalPulse {
+      0%, 100% { opacity: 0.7; }
+      50%      { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep,
+      .circuit-node,
+      .signal-line {
+        animation: none;
+      }
+    }
+
+  </style>
+
+  <!-- Outer neon droplet -->
+
+  <path d="M80 8
+           C62 43 20 88 20 132
+           A60 60 0 0 0 140 132
+           C140 88 98 43 80 8Z"
+
+        fill="url(#dropInterior)"
+        stroke="url(#dropGradient)"
+        stroke-width="3"
+        filter="url(#glow)"/>
+
+  <g clip-path="url(#dropClip)">
+
+    <!-- Radar rings -->
+
+    <g fill="none"
+       stroke="#00EAFF"
+       stroke-width="1"
+       opacity="0.35">
+
+      <circle cx="80" cy="132" r="15"/>
+
+      <circle cx="80" cy="132" r="30"/>
+
+      <circle cx="80" cy="132" r="45"/>
+
+    </g>
+
+    <!-- Rotating radar scanner -->
+
+    <g class="radar-sweep">
+
+      <path d="M80 132
+               L80 87
+               A45 45 0 0 1 123 119Z"
+
+            fill="#00EAFF"
+            opacity="0.20"/>
+
+      <line x1="80" y1="132"
+            x2="123" y2="119"
+            stroke="#00EAFF"
+            stroke-width="2"/>
+
+    </g>
+
+    <!-- Circuit traces -->
+
+    <g fill="none"
+       stroke="#00EAFF"
+       stroke-width="2"
+       stroke-linejoin="round">
+
+      <path d="M80 34 V65 L60 85 V105"/>
+
+      <path d="M100 65 V87 L115 102"/>
+
+      <path d="M42 102 H57 L72 117"/>
+
+      <path d="M80 87 V177"/>
+
+      <path d="M35 132 H125"/>
+
+    </g>
+
+    <!-- Market trend signal -->
+
+    <path class="signal-line"
+
+          d="M35 146
+             L55 128
+             L70 140
+             L93 109
+             L108 121
+             L127 96"
+
+          fill="none"
+          stroke="#00FF9D"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#glow)"/>
+
+    <!-- Pulsing circuit nodes -->
+
+    <g class="circuit-node"
+       fill="#00EAFF"
+       filter="url(#glow)">
+
+      <circle cx="80" cy="34" r="3"/>
+
+      <circle cx="60" cy="105" r="3"/>
+
+      <circle cx="100" cy="65" r="3"/>
+
+      <circle cx="115" cy="102" r="3"/>
+
+      <circle cx="42" cy="102" r="3"/>
+
+      <circle cx="80" cy="177" r="3"/>
+
+    </g>
+
+    <g fill="#00FF9D">
+
+      <circle cx="55" cy="128" r="3"/>
+
+      <circle cx="93" cy="109" r="3"/>
+
+      <circle cx="127" cy="96" r="3"/>
+
+    </g>
+
+  </g>
+
+</svg>
+

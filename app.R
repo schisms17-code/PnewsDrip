@@ -1,0 +1,6 @@
+library(shiny); library(plotly); library(dplyr)
+source('modules/load_data.R',local=TRUE)
+source('modules/exposure.R',local=TRUE)
+source('modules/dashboard.R',local=TRUE)
+ui <- tagList(ui,tags$head(tags$link(rel='icon',type='image/svg+xml',href='pnewsdrip_favicon.svg'),tags$link(rel='stylesheet',href='pnewsdrip.css'),tags$script(src='pnewsdrip.js')),div(id='pnews_boot',role='status',tags$img(src='pnewsdrip_logo.svg',alt=''),h1('PnewsDrip'),p('MARKET RISK INTELLIGENCE'),p('Scan. Analyze. Anticipate.'),div(class='boot-track',div(class='boot-progress')),p('LOADING SYNTHETIC DEMO')))
+shinyApp(ui,server)

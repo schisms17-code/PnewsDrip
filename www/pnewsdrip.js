@@ -1,0 +1,1 @@
+(function(){function hide(){var e=document.getElementById('pnews_boot');if(e)e.style.display='none';}$(document).on('shiny:connected',function(){setTimeout(hide,700);});$(function(){document.title='PnewsDrip | Market Risk Intelligence';setTimeout(hide,5000);});})();
